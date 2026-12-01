@@ -3946,3 +3946,20 @@ dialog.palette,
 @media (max-width: 520px) {
   .cx-info, .cx-form { padding: 20px 18px; }
 }
+
+/* contact: solid brand icons (LinkedIn blue, GitHub near-black) — hover lifts instead of inverting */
+.cx-socials a,
+[data-theme="dark"] .cx-socials a {
+  color: #181717;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+[data-theme="dark"] .cx-socials a { color: #ffffff; }
+.cx-socials a:hover,
+[data-theme="dark"] .cx-socials a:hover {
+  background: inherit;
+  transform: translateY(-2px);
+  border-color: #9fb3c8;
+  box-shadow: 0 8px 18px -10px rgba(9, 43, 85, 0.45);
+}
+.cx-socials a:hover { background: #ffffff; color: #181717; }
+[data-theme="dark"] .cx-socials a:hover { background: #0b2546; color: #ffffff; border-color: #3a5f88; }
