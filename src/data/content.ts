@@ -9,7 +9,7 @@ export const profile = {
   socials: {
     linkedin: "https://www.linkedin.com/in/sachin-kaushik-597940135/",
     github: "https://github.com/skkaushik",
-    whatsapp: "https://wa.me/917668919856", // number from resume
+    whatsapp: "", // leave empty to hide the WhatsApp icon
     instagram: "", // add full profile URL, e.g. https://instagram.com/<handle>
     x: "", // add full profile URL, e.g. https://x.com/<handle>
   },
