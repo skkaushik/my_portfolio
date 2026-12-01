@@ -3,11 +3,11 @@ export const profile = {
   role: "Full-Stack Software Engineer",
   location: "India",
   email: "skkaushik5362@gmail.com",
-  linkedin: "https://linkedin.com/in/sachin-kaushik",
+  linkedin: "https://www.linkedin.com/in/sachin-kaushik-597940135/",
   github: "https://github.com/skkaushik",
   // Social links shown as icons in Contact. Leave a value empty to hide that icon.
   socials: {
-    linkedin: "https://linkedin.com/in/sachin-kaushik",
+    linkedin: "https://www.linkedin.com/in/sachin-kaushik-597940135/",
     github: "https://github.com/skkaushik",
     whatsapp: "https://wa.me/917668919856", // number from resume
     instagram: "", // add full profile URL, e.g. https://instagram.com/<handle>
