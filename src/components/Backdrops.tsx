@@ -127,18 +127,43 @@ export function DarkBackdrop() {
   );
 }
 
-/** How I work: deep night navy with drifting aurora ribbons and rings pulsing out from the heading. */
+/** Small stars that twinkle in place (opacity only, nothing moves). */
+function Stars({ count = 48, seed = 7 }: { count?: number; seed?: number }) {
+  const rnd = seeded(seed);
+  const stars = Array.from({ length: count }, () => ({
+    left: rnd() * 100,
+    top: rnd() * 100,
+    size: 1 + rnd() * 2,
+    dur: 3 + rnd() * 5,
+    delay: -rnd() * 8,
+  }));
+  return (
+    <div className="bd-stars">
+      {stars.map((s, i) => (
+        <span
+          key={i}
+          style={{
+            left: `${s.left.toFixed(2)}%`,
+            top: `${s.top.toFixed(2)}%`,
+            width: `${s.size.toFixed(1)}px`,
+            height: `${s.size.toFixed(1)}px`,
+            animationDuration: `${s.dur.toFixed(1)}s`,
+            animationDelay: `${s.delay.toFixed(1)}s`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** How I work: deep night navy with drifting aurora ribbons and a field of twinkling stars. */
 export function AuroraBackdrop() {
   return (
     <div className="backdrop bd-aurora" aria-hidden>
       <div className="bd-aurora-band bd-aurora-a" />
       <div className="bd-aurora-band bd-aurora-b" />
       <div className="bd-aurora-band bd-aurora-c" />
-      <div className="bd-rings">
-        {[0, 1, 2, 3].map((n) => (
-          <span key={n} style={{ animationDelay: `${n * -2}s` }} />
-        ))}
-      </div>
+      <Stars />
       <div className="bd-aurora-fade" />
     </div>
   );
