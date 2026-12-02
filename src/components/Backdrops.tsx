@@ -49,6 +49,85 @@ export function Particles({ count = 22, seed = 1, tone = "sky" }: { count?: numb
   );
 }
 
+/**
+ * Animated dot field: a fine grid of dots with a slow wave rolling through it.
+ * Canvas-based, pauses when off-screen, and draws one still frame for reduced-motion users.
+ */
+function DotField() {
+  const ref = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+
+    const GAP = 24;
+    let w = 0;
+    let h = 0;
+    let raf = 0;
+    let visible = true;
+    let color = "27, 127, 192";
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const readColor = () => {
+      color = document.documentElement.dataset.theme === "dark" ? "143, 211, 244" : "27, 127, 192";
+    };
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const draw = (t: number) => {
+      ctx.clearRect(0, 0, w, h);
+      const time = t / 1000;
+      for (let y = GAP / 2; y < h; y += GAP) {
+        for (let x = GAP / 2; x < w; x += GAP) {
+          const wave = Math.sin(x * 0.011 + time * 0.6) * Math.cos(y * 0.016 - time * 0.45);
+          const k = (wave + 1) / 2; // 0..1
+          ctx.fillStyle = `rgba(${color}, ${0.07 + k * 0.32})`;
+          ctx.beginPath();
+          ctx.arc(x, y, 0.8 + k * 1.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    };
+    const loop = (t: number) => {
+      if (visible) draw(t);
+      raf = requestAnimationFrame(loop);
+    };
+
+    readColor();
+    resize();
+    if (still) draw(0);
+    else raf = requestAnimationFrame(loop);
+
+    const ro = new ResizeObserver(() => {
+      resize();
+      if (still) draw(0);
+    });
+    ro.observe(canvas);
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    io.observe(canvas);
+    const mo = new MutationObserver(() => {
+      readColor();
+      if (still) draw(0);
+    });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      io.disconnect();
+      mo.disconnect();
+    };
+  }, []);
+
+  return <canvas ref={ref} className="bd-dots-field" aria-hidden />;
+}
+
 /** Hero: layered sky glows, drifting blobs, floating particles and a grid that lights up around the pointer. */
 export function HeroBackdrop() {
   const ref = useRef<HTMLDivElement>(null);
@@ -93,7 +172,7 @@ export function HeroBackdrop() {
       <div className="bd-blob bd-blob-b" />
       <div className="bd-blob bd-blob-c" />
       <div className="bd-grid" />
-      <Particles count={26} seed={11} />
+      <DotField />
       <div className="bd-hairline" />
     </div>
   );

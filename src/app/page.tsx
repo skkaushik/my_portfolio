@@ -1,6 +1,7 @@
 import Chrome from "@/components/Chrome";
 import ProjectIndex from "@/components/ProjectIndex";
 import Journey from "@/components/Journey";
+import HeroIntro from "@/components/HeroIntro";
 import SkillsOrbit from "@/components/SkillsOrbit";
 import Principles from "@/components/Principles";
 import { AuroraBackdrop, DarkBackdrop, HeroBackdrop, WaveBackdrop } from "@/components/Backdrops";
@@ -58,42 +59,7 @@ export default function Home() {
         <section className="hero" id="top">
           <HeroBackdrop />
           <div className="wrap">
-            <div className="hero-grid">
-              <div>
-                <h1>
-                  {profile.name}. <span className="muted">{profile.headline}</span>
-                </h1>
-                <p className="hero-intro">{profile.intro}</p>
-                <div className="cta-row">
-                  <a href="#contact" className="btn btn-primary">
-                    Start a project
-                  </a>
-                  <a href="#projects" className="btn">
-                    See my work
-                  </a>
-                </div>
-                <p className="hero-offers">
-                  {profile.offers.map((o) => (
-                    <span key={o}>{o}</span>
-                  ))}
-                </p>
-              </div>
-
-              <div className="idea-card" aria-label="From idea to launch">
-                <p className="idea-head">From idea to launch</p>
-                <ol className="idea-steps">
-                  {profile.process.map((step, i) => (
-                    <li key={step.title}>
-                      <span className="idea-n num">{i + 1}</span>
-                      <div>
-                        <strong>{step.title}</strong>
-                        <p>{step.body}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </div>
+            <HeroIntro />
           </div>
         </section>
 

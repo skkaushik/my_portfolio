@@ -17,6 +17,7 @@ export const profile = {
   intro:
     "Have an idea for a web app, a business dashboard or an AI assistant? I take it from a rough concept to a live product — planning, building and launching it — so you can focus on your business.",
   offers: ["Web apps", "AI assistants", "Dashboards", "Business software"],
+  trustedBy: ["Zaggle", "BPCL", "Cuatro Labs", "Prismberry"], // real employer & clients shown in the hero
   // Hero card: how an idea becomes a product (plain language, for non-technical readers)
   process: [
     { title: "Understand", body: "We talk through your idea, your users and what success looks like." },
